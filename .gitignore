@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+*.exe
+*.o
+*.obj
+*.out
+
+# Generated experiment / log CSVs
+*.csv
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
