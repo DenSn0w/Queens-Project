@@ -7,6 +7,10 @@ build/
 
 # Generated experiment / log CSVs
 *.csv
+# Include only the checked experimental snapshot
+!experiments/results.csv
+!experiments/results.progress.csv
+!experiments/summary.csv
 
 # Editor / OS files
 .vscode/

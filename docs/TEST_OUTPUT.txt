@@ -1,0 +1,60 @@
+./build/test_part_a
+=========================================================================
+  CS3005 Project 3 - Part A Automated Test Suite (18 test cases)
+=========================================================================
+[PASS] TC-01 - Known valid 4-Queens [1,3,0,2]
+       Detail: conflicts=0, validator=VALID_OK
+[PASS] TC-02 - Known valid 8-Queens solution
+       Detail: conflicts=0, validator=VALID_OK
+[PASS] TC-03 - Trivial board size N = 1
+       Detail: classified=TRIVIAL, conflicts=0, VALID_OK
+[PASS] TC-04 - Hand-calculated diagonal conflicts
+       Detail: c([0,1,2,3])=6, c([0,1,3,2])=2, c([1,3,2,0])=1
+[PASS] TC-05 - Duplicate row value detection
+       Detail: detected VALID_ERR_DUPLICATE_ROW
+[PASS] TC-06 - Out-of-range row value detection
+       Detail: row=4 and row=-1 rejected as OUT_OF_RANGE
+[PASS] TC-07 - Validator ignores stored conflicts
+       Detail: ignored forged conflicts=0 and conflicts=99
+[PASS] TC-08 - Special board sizes (0,-5,2,3,257,4..64)
+       Detail: 0,-5,257=INVALID; 2,3=NO_SOLUTION; 4,8,16,32,64=OK
+[PASS] TC-09 - Invalid GA parameters rejected
+       Detail: 14/14 invalid configs rejected
+[PASS] TC-10 - Boundary valid parameters (pc=0, pm=0, ...)
+       Detail: pc=0/1, pm=0/1, elite=0/P-1, k=2/P, s=1/2 accepted
+[PASS] TC-11 - Odd population sizes (3,5,11,51)
+       Detail: sizes 3, 5, 11, 51 passed init/eval/stats/selection
+[PASS] TC-12 - Init permutation invariant (4,000 checks)
+       Detail: 4000/4000 permutations valid (N=4,8,16,32)
+[PASS] TC-13 - Deep copy memory isolation & self-copy
+       Detail: distinct heap buffers, mutation isolated, self-copy safe
+[PASS] TC-14 - Evaluation budget enforcement
+       Detail: stopped strictly at budget=7 (20 individuals)
+[PASS] TC-15 - Fixed-seed reproducibility (seed=0/1)
+       Detail: seed=0 reproducible, seed=1 distinct
+[PASS] TC-16 - Tournament selection statistics
+       Detail: best=48.4% > worst=0.82% (strictly ordered)
+[PASS] TC-17 - Rank-based selection probabilities & ties
+       Detail: max_err=0.0034 vs [0.30,0.25,0.20,0.15,0.10], ties safe
+[PASS] TC-18 - Defensive NULL-pointer safety
+       Detail: all public APIs safely handled NULL inputs
+-------------------------------------------------------------------------
+Summary: 18/18 PASSED, 0 FAILED
+=========================================================================
+./build/test_part_b
+[PASS] B01 - OX: 6,000 valid children over sizes 1..256
+[PASS] B02 - PMX: 6,000 valid children over sizes 1..256
+[PASS] B03 - Worked OX/PMX examples and alias rejection
+[PASS] B04 - Zero crossover probability deep-copies parents
+[PASS] B05 - 2,000 swap and 2,000 inversion invariant checks
+[PASS] B06 - Zero mutation probability and N=1 no-op
+[PASS] B07 - Odd population, rank selection, sorted elites and exactly five new evaluations
+[PASS] B08 - Partial generation respects budget even with crossover/mutation disabled
+[PASS] B09 - CSV log growth, export and I/O error handling
+[PASS] B10 - Exact initial/partial generation budgets and generation-limit failure
+[PASS] B11 - Trivial, impossible and invalid parameter handling
+[PASS] B12 - Deterministic chromosomes, fitness counts and logging; elitist best never worsens
+[PASS] B13 - Random search counts evaluations to first solution and reports failure
+[PASS] B14 - Integrated PMX/inversion/rank/no-elitism runs validated across 20 seeds
+[PASS] B15 - Batch CSV records all configurations, sizes, repetitions and baseline
+Part B: 15/15 PASSED

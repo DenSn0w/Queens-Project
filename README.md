@@ -1,6 +1,6 @@
-# CS3005 Project 3: N-Queens Genetic Algorithm Solver (Student A Part)
+# CS3005 Project 3: N-Queens Genetic Algorithm Solver
 
-Implementation of **Student A's modules** for CS3005 Project 3 (*N-Queens Genetic Algorithm Solver and Experimental Analysis Platform in C*):
+Integrated C11 implementation of Student A and Student B modules for CS3005 Project 3 (*N-Queens Genetic Algorithm Solver and Experimental Analysis Platform in C*):
 - Shared data model and API contract (`ga_types.h`, `student_b_api.h`)
 - Deterministic portable PRNG (`rng.h` / `rng.c`)
 - Representation, lifecycle, deep copy, config validation, and console display (`representation.h` / `representation.c`)
@@ -11,7 +11,50 @@ Implementation of **Student A's modules** for CS3005 Project 3 (*N-Queens Geneti
 - Standalone interactive console demo (`main_part_a.c`)
 - Automated unit & invariant test suite (`tests/test_part_a.c`, 18 test cases)
 
-## Project Structure
+## Full solver (Part B integration)
+
+The original Part A demo and tests remain available. The separate `nqueens`
+program runs configurable GA searches, a random search baseline, and
+reproducible batches.
+
+### Quick start
+
+Linux / macOS / MSYS2:
+```bash
+make all
+make run-test
+./build/nqueens ga --n 8 --seed 42 --log progress.csv
+./build/nqueens ga --n 16 --selection rank --crossover pmx --mutation inversion --pm 0.2 --budget 50000 --log rank.csv
+./build/nqueens random --n 8 --budget 20000 --seed 42
+./build/nqueens batch --sizes 4,8,16,32 --budgets 10000,20000,50000,100000 --repetitions 10 --configs A,B,C,D --seed 42 --output experiments/results.csv
+```
+
+Windows PowerShell (GCC required; from the project folder):
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+.\build\nqueens.exe --help
+.\build\nqueens.exe ga --n 8 --seed 42 --log progress.csv
+.\build\nqueens.exe batch --output experiments/results.csv
+```
+
+Run `nqueens --help` for every option. Batch configurations A/B/C/D use
+tournament/rank/tournament/tournament selection and swap mutation at
+0.10/0.10/0.05/0.20 by default. All other settings and per-board budgets
+are identical across configurations. For selected configurations the CSV
+configuration IDs follow the order given in `--configs`.
+The default batch writes both run-level results and a companion progress CSV.
+CSV files are generated outputs; the supplied experiment snapshot is included.
+
+Part B files:
+- `src/crossover.c`, `src/mutation.c`, `src/replacement.c`, `src/logging.c`
+- `src/ga_solver.c`, `src/batch_experiments.c`, `src/main.c`
+- `include/part_b_internal.h` (internal shared evaluation-stop helper)
+- `tests/test_part_b.c` (15 additional test groups)
+- `docs/PART_B.md`, `docs/TEST_REPORT_PART_B.md`, `docs/EXPERIMENT_ANALYSIS.md`
+- `experiments/` (actual run data, summary and charts)
+- `scripts/analyze_experiments.py` (optional Python + matplotlib analysis)
+
+## Original Part A project structure
 
 ```text
 project/
@@ -73,7 +116,7 @@ $$p(r) = \frac{2 - s}{P} + \frac{2r(s - 1)}{P(P - 1)}, \qquad \sum_{r=0}^{P-1} p
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-This builds `build/nqueens_part_a.exe` and `build/test_part_a.exe` with strict C11 flags (`-std=c11 -Wall -Wextra -Wpedantic -Werror -Wshadow -O2`) and runs all 18 tests.
+This builds the original demo and tests plus the integrated solver and Part B tests using strict C11 flags (`-std=c11 -Wall -Wextra -Wpedantic -Werror -Wshadow -O2`).
 
 To launch the interactive console demo:
 ```powershell

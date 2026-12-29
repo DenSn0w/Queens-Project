@@ -18,6 +18,7 @@
 #include "rng.h"
 
 /* --- Crossover (src/crossover.c) --- */
+/* Children must be pre-initialized with separate gene buffers of the same size. */
 StatusCode crossover_ox(const Individual *parent1,
                         const Individual *parent2,
                         Individual *child1,
@@ -43,6 +44,8 @@ StatusCode mutation_inversion(Individual *ind, Rng *rng);
 StatusCode mutation_apply(Individual *ind, const GAConfig *cfg, Rng *rng);
 
 /* --- Replacement & Elitism (src/replacement.c) --- */
+/* next_pop must be zero-initialized or own a separate population. On success it
+ * owns the new population; terminal generations may be partially evaluated. */
 StatusCode replacement_next_generation(const Population *current_pop,
                                        Population *next_pop,
                                        const GAConfig *cfg,
@@ -62,6 +65,9 @@ StatusCode progress_log_export_csv(const ProgressLog *log, const char *filename)
 void progress_log_free(ProgressLog *log);
 
 /* --- Solvers & Experiments (src/ga_solver.c, src/batch_experiments.c) --- */
+/* Pass a fresh/zeroed RunResult (free previous results first). log may be NULL
+ * or an initialized ProgressLog; logs are reset per run. Caller frees outputs.
+ * An impossible board (N=2 or 3) is a normal reported outcome, not an API error. */
 StatusCode ga_run(const GAConfig *cfg, RunResult *result, ProgressLog *log);
 StatusCode random_search_run(const GAConfig *cfg, RunResult *result);
 

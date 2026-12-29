@@ -17,3 +17,16 @@
 - The interactive console application was smoke-tested with valid inputs, edge cases (`N = 2`), and malformed inputs.
 
 *(Note: Both students remain responsible for understanding, explaining, and verifying all submitted code and experimental results during the demonstration.)*
+
+## Part B draft (ChatGPT / OpenAI)
+
+ChatGPT generated the crossover, mutation, replacement, logging, integrated
+GA solver, random-search baseline, batch experiments and CLI implementations,
+updated the build files and drafted the tests and supporting documentation.
+It also ran builds and automated tests in Linux, executed the default 200-run
+batch, independently checked the output chromosomes and budget accounting,
+and generated plots and summary statistics from those measured CSV files.
+No experimental outcomes were fabricated. Timing is environment-dependent.
+Student B must review the code, understand each operator and its ownership
+rules, verify it on the submission environment, and disclose this AI
+assistance in the final project statement and individual contribution.
