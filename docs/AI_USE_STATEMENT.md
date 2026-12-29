@@ -1,11 +1,11 @@
 # AI-Use Statement (CS3005 Project 3)
 
 ## Tools Used
-- **Antigravity (Google DeepMind coding assistant)** — used for Part A development, Windows cross-platform build/test verification, technical report drafting, and video demo scripting.
+- **Antigravity (Google DeepMind coding assistant)** — used for Part A development, Windows cross-platform build/test verification, and technical report drafting.
 - **ChatGPT (OpenAI)** — used for Part B development, solver integration, batch experiment execution on Linux, and generation of analysis plots/scripts.
 
 ## Main Purposes
-- **Part A (Antigravity):** Designing the modular C11 architecture and shared header contract (`ga_types.h`, `student_b_api.h`), generating initial implementations of `rng`, `representation`, `initialization`, `fitness`, `selection`, `validator`, and `main_part_a`, writing the 18-case unit/invariant test suite (`tests/test_part_a.c`), build scripts (`Makefile`, `build.ps1`), technical report (`docs/TECHNICAL_REPORT.md`), and two-part video demo script (`docs/VIDEO_DEMO_SCRIPT.md`).
+- **Part A (Antigravity):** Designing the modular C11 architecture and shared header contract (`ga_types.h`, `student_b_api.h`), generating initial implementations of `rng`, `representation`, `initialization`, `fitness`, `selection`, `validator`, and `main_part_a`, writing the 18-case unit/invariant test suite (`tests/test_part_a.c`), build scripts (`Makefile`, `build.ps1`), and technical report (`docs/TECHNICAL_REPORT.md`, `docs/TECHNICAL_REPORT.pdf`).
 - **Part B & Integration (ChatGPT):** Implementing `crossover` (OX/PMX), `mutation` (swap/inversion), `replacement` (elitism and odd populations), `logging` (CSV export), `ga_solver` (GA and random-search baseline), `batch_experiments`, unified CLI (`src/main.c`), the 15-case Part B/integration test suite (`tests/test_part_b.c`), and the Python analysis/plotting script (`scripts/analyze_experiments.py`).
 
 ## Verification & Corrections Performed

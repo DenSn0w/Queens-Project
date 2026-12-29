@@ -51,8 +51,7 @@ Part B files:
 - `include/part_b_internal.h` (internal shared evaluation-stop helper)
 - `tests/test_part_b.c` (15 additional test groups)
 - `docs/PART_B.md`, `docs/TEST_REPORT_PART_B.md`, `docs/EXPERIMENT_ANALYSIS.md`
-- `docs/TECHNICAL_REPORT.md` (full technical report)
-- `docs/VIDEO_DEMO_SCRIPT.md` (two-part separate recording script for 15–20 min demo)
+- `docs/TECHNICAL_REPORT.md` and `docs/TECHNICAL_REPORT.pdf` (full technical report)
 - `experiments/` (actual run data, summary and charts)
 - `scripts/analyze_experiments.py` (optional Python + matplotlib analysis)
 
@@ -80,7 +79,6 @@ project/
 ├── tests/
 │   └── test_part_a.c       # 18 automated test cases (TC-01 .. TC-18)
 ├── docs/
-│   ├── INTEGRATION_GUIDE.md   # How Student B plugs in their modules
 │   ├── TEST_REPORT_PART_A.md  # Full documented test report
 │   ├── CONTRIBUTION_TABLE.md  # Contribution tracking table
 │   └── AI_USE_STATEMENT.md    # AI-use statement

@@ -14,8 +14,8 @@
 | Generational replacement, elitism & odd-size handling | Daud Magomedov (`Daud05`, Student B) | Denys Snihur (`DenSn0w`, Student A) | `src/replacement.c`, `include/part_b_internal.h`, `B07`–`B08`, commit `51b821d` (PR #1) |
 | Progress logging (CSV export) & batch experiments | Daud Magomedov (`Daud05`, Student B) | Denys Snihur (`DenSn0w`, Student A) | `src/logging.c`, `src/batch_experiments.c`, `B09`/`B15`, `experiments/`, commit `51b821d` (PR #1) |
 | Integrated GA solver, Random Search baseline, CLI & Part B tests | Daud Magomedov (`Daud05`, Student B) | Denys Snihur (`DenSn0w`, Student A) | `src/ga_solver.c`, `src/main.c`, `tests/test_part_b.c`, `scripts/analyze_experiments.py`, commit `51b821d` (PR #1) |
-| Integration merge, Windows GCC 16.2 verification & submission docs | Denys Snihur (`DenSn0w`, Student A) | Daud Magomedov (`Daud05`, Student B) | Merge PR #1 (`3f67570`), `docs/TEST_REPORT_PART_B.md`, `docs/TECHNICAL_REPORT.md`, `docs/VIDEO_DEMO_SCRIPT.md` |
-| Final report review & two-part recorded demonstration | Both students | Both students | `docs/TECHNICAL_REPORT.md`, `docs/VIDEO_DEMO_SCRIPT.md`, recorded demo video |
+| Integration merge, Windows GCC 16.2 verification & submission docs | Denys Snihur (`DenSn0w`, Student A) | Daud Magomedov (`Daud05`, Student B) | Merge PR #1 (`3f67570`), `docs/TEST_REPORT_PART_B.md`, `docs/TECHNICAL_REPORT.md`, `docs/TECHNICAL_REPORT.pdf` |
+| Final report review & two-part recorded demonstration | Both students | Both students | `docs/TECHNICAL_REPORT.pdf`, recorded demo video |
 
 Repository: `https://github.com/DenSn0w/Queens-Project`  
 AI tools used during development are disclosed in [AI_USE_STATEMENT.md](AI_USE_STATEMENT.md).
