@@ -1,8 +1,8 @@
-# Part B automated test report
+# Part B Automated Test Report
 
-Environment: Linux x86_64, GCC 14.2.0, C11, -O2, -Wall -Wextra -Wpedantic
--Werror -Wshadow. The existing 18 Part A tests also passed after adding the
-missing standard <stddef.h> include in rng.c.
+- **Linux Environment:** Linux x86_64, GCC 14.2.0, C11, `-O2 -Wall -Wextra -Wpedantic -Werror -Wshadow`
+- **Windows Environment:** Windows, WinLibs MinGW-W64 GCC 16.2.0 (`build.ps1`), C11, `-O2 -Wall -Wextra -Wpedantic -Werror -Wshadow`
+- **Part A compatibility:** All 18 Part A tests pass after adding `#include <stddef.h>` to `src/rng.c`.
 
 | ID | Test | Outcome |
 |---|---|---|
@@ -22,10 +22,9 @@ missing standard <stddef.h> include in rng.c.
 | B14 | Integrated PMX/inversion/rank/no-elite mode across 20 seeds | PASS |
 | B15 | Batch row counts, companion progress and invalid repetitions | PASS |
 
-Total: **33/33 automated test groups passed** (18 Part A, 15 Part B).
-The Part B suite also passed with GCC AddressSanitizer and
-UndefinedBehaviorSanitizer enabled. LeakSanitizer could not run under the
-execution environment's tracing restrictions, so independent leak detection
-was not verified. Windows PowerShell build script updated but not executed
-on Windows. The actual 200-run batch snapshot was independently verified
-using Python by recalculating every final chromosome's validity and conflicts.
+Total: **33/33 automated test groups passed** (18 Part A, 15 Part B) on both Linux GCC 14.2.0 and Windows MinGW-W64 GCC 16.2.0 with **0 compiler warnings**.
+
+Additional verification:
+- On Linux, the Part B suite passed with GCC AddressSanitizer and UndefinedBehaviorSanitizer enabled (LeakSanitizer could not run under environment tracing restrictions).
+- On Windows, `powershell -ExecutionPolicy Bypass -File .\build.ps1` built all 4 binaries cleanly (`nqueens_part_a.exe`, `test_part_a.exe`, `nqueens.exe`, `test_part_b.exe`) and ran all 33 tests successfully. CLI smoke tests verified `nqueens.exe ga`, `random`, `batch`, and `N = 1`/`N = 2` special cases.
+- The 200-run batch snapshot in `experiments/` was independently verified using Python by recalculating every final chromosome's permutation validity and conflict count.

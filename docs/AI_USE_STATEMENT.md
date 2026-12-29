@@ -1,32 +1,19 @@
-# AI-Use Statement (Part A Draft)
+# AI-Use Statement (CS3005 Project 3)
 
 ## Tools Used
-- **Antigravity (Google DeepMind coding assistant)** — used during Student A's development phase.
+- **Antigravity (Google DeepMind coding assistant)** — used for Part A development, Windows cross-platform build/test verification, technical report drafting, and video demo scripting.
+- **ChatGPT (OpenAI)** — used for Part B development, solver integration, batch experiment execution on Linux, and generation of analysis plots/scripts.
 
 ## Main Purposes
-- Designing the modular C11 architecture and shared header contract (`ga_types.h`, `student_b_api.h`) so Part A and Part B integrate cleanly.
-- Generating initial implementations of Part A modules (`rng`, `representation`, `initialization`, `fitness`, `selection`, `validator`, `main_part_a`).
-- Writing the automated unit and invariant test suite (`tests/test_part_a.c`), build scripts (`Makefile`, `build.ps1`), and draft documentation.
+- **Part A (Antigravity):** Designing the modular C11 architecture and shared header contract (`ga_types.h`, `student_b_api.h`), generating initial implementations of `rng`, `representation`, `initialization`, `fitness`, `selection`, `validator`, and `main_part_a`, writing the 18-case unit/invariant test suite (`tests/test_part_a.c`), build scripts (`Makefile`, `build.ps1`), technical report (`docs/TECHNICAL_REPORT.md`), and two-part video demo script (`docs/VIDEO_DEMO_SCRIPT.md`).
+- **Part B & Integration (ChatGPT):** Implementing `crossover` (OX/PMX), `mutation` (swap/inversion), `replacement` (elitism and odd populations), `logging` (CSV export), `ga_solver` (GA and random-search baseline), `batch_experiments`, unified CLI (`src/main.c`), the 15-case Part B/integration test suite (`tests/test_part_b.c`), and the Python analysis/plotting script (`scripts/analyze_experiments.py`).
 
-## Verification Performed
-- All C source files and tests were compiled locally with `gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Wshadow -O2` to enforce zero compiler warnings.
-- Conflict counts were cross-checked by hand on small boards (`[1, 3, 0, 2]` → 0, `[0, 1, 2, 3]` → 6, `[0, 1, 3, 2]` → 2, `[1, 3, 2, 0]` → 1).
-- The independent validator was tested with forged `Individual.conflicts` values (`0` on an invalid chromosome, `99` on a valid chromosome) to ensure it inspects raw genes directly.
-- Initialization invariants were stress-tested over 4,000 generated permutations across `N = 4, 8, 16, 32`.
-- Linear ranking selection probabilities were empirically compared against Baker's theoretical formula over 50,000 draws.
-- The interactive console application was smoke-tested with valid inputs, edge cases (`N = 2`), and malformed inputs.
+## Verification & Corrections Performed
+- **Strict compilation on both platforms:** Compiled all four targets with `-std=c11 -Wall -Wextra -Wpedantic -Werror -Wshadow -O2` and zero warnings on both **Linux GCC 14.2.0** and **Windows MinGW-W64 GCC 16.2.0**. A missing `<stddef.h>` include in `src/rng.c` found during Linux testing was fixed in PR #1 (`51b821d`).
+- **Hand-calculated checks & operator verification:** Verified conflict counts by hand (`[1, 3, 0, 2]` → `0`, `[0, 1, 2, 3]` → `6`, `[0, 1, 3, 2]` → `2`, `[1, 3, 2, 0]` → `1`) and exact worked OX/PMX examples (`B03`).
+- **Independent validator & invariant testing:** Verified that `validator` rejects forged `Individual.conflicts` metadata (`TC-07`). Stress-tested 4,000 initial permutations (`TC-12`), 6,000 OX + 6,000 PMX children (`B01–B02`), and 2,000 swap + 2,000 inversion mutations (`B05`).
+- **Statistical & sanitizer verification:** Confirmed linear ranking probabilities match Baker's formula over 50,000 draws (`max_err = 0.0034`, `TC-17`). Ran Part B tests under GCC AddressSanitizer and UndefinedBehaviorSanitizer on Linux (passed).
+- **Real experimental data audit:** Executed the 200-run batch (`A, B, C, D + Random`, `N = 4, 8, 16, 32`, 10 seeds each) and independently validated all 200 run records and 45,822 progress records via Python (`scripts/analyze_experiments.py`). Re-ran the batch with the same seed and verified identical non-timing outputs. No experimental outcomes were fabricated.
+- **CLI smoke testing:** Verified interactive `nqueens_part_a.exe` (including a wording fix in option 5 so permutation-only output does not claim zero diagonal conflicts) and `nqueens.exe` (`ga`, `random`, `batch`, `N = 1`, `N = 2`, honest failure reporting) on Windows.
 
-*(Note: Both students remain responsible for understanding, explaining, and verifying all submitted code and experimental results during the demonstration.)*
-
-## Part B draft (ChatGPT / OpenAI)
-
-ChatGPT generated the crossover, mutation, replacement, logging, integrated
-GA solver, random-search baseline, batch experiments and CLI implementations,
-updated the build files and drafted the tests and supporting documentation.
-It also ran builds and automated tests in Linux, executed the default 200-run
-batch, independently checked the output chromosomes and budget accounting,
-and generated plots and summary statistics from those measured CSV files.
-No experimental outcomes were fabricated. Timing is environment-dependent.
-Student B must review the code, understand each operator and its ownership
-rules, verify it on the submission environment, and disclose this AI
-assistance in the final project statement and individual contribution.
+Both students remain responsible for understanding, explaining, and modifying the submitted code and experimental findings during individual assessment.
