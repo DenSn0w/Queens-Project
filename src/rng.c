@@ -1,4 +1,5 @@
 #include "rng.h"
+#include <stddef.h>
 
 /*
  * SplitMix64 finalizer used to expand any 64-bit seed (including 0)
